@@ -26,5 +26,10 @@ if (fs.existsSync(frontendBuildPath)) {
   );
 }
 
-const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+export default app;
+
+
+if (require.main === module) {
+const port = process.env.PORT || 3001;
+app.listen(port, () => console.log(`Server listening on ${port}`));
+}
