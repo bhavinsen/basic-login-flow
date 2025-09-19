@@ -44,8 +44,6 @@ frontend/.vite/
 frontend/coverage/
 
 # Backend-specific
-backend/uploads/
-uploads/
 backend/coverage/
 # SQLite/DB artifacts (backend data)
 backend/data/*.db
