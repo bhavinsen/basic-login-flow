@@ -1,7 +1,7 @@
 
 import express from "express";
 import fs from "fs";
-import { uploadDir } from "../constant.ts";
+import { uploadDir } from "../constant.js";
 
 const router = express.Router();
 

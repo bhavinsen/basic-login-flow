@@ -3,10 +3,10 @@ import cors from "cors";
 import path from "path";
 import fs from "fs";
 import type { Request, Response } from "express";
-import { uploadDir } from "./constant.ts";
+import { uploadDir, __dirname } from "./constant.js";
 
-import imagesRouter from "./routes/images.ts";
-import loginRouter from "./routes/login.ts";
+import imagesRouter from "./routes/images.js";
+import loginRouter from "./routes/login.js";
 
 const app = express();
 
@@ -18,13 +18,12 @@ app.use("/uploads", express.static(uploadDir));
 app.use("/api/login", loginRouter);
 app.use("/api/images", imagesRouter);
 
-const frontendBuildPath = path.join(process.cwd(), "../../frontend/dist");
-if (fs.existsSync(frontendBuildPath)) {
-  app.use(express.static(frontendBuildPath));
-  app.get(/.*/, (req: Request, res: Response) =>
-    res.sendFile(path.join(frontendBuildPath, "index.html"))
-  );
-}
+// Serve frontend build
+const frontendBuildPath = path.join(__dirname, '../frontend/dist');
+app.use(express.static(frontendBuildPath));
+app.get(/.*/, (req: Request, res: Response) => {
+  res.sendFile(path.join(frontendBuildPath, 'index.html'));
+});
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));

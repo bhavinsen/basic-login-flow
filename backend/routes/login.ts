@@ -1,8 +1,8 @@
 
 import { Router } from "express";
 import type { Request, Response } from "express";
-import { db } from "../db/database.ts";
-import { upload } from "../middleware/upload.ts";
+import { db } from "../db/database.js";
+import { upload } from "../middleware/upload.js";
 
 const router = Router();
 

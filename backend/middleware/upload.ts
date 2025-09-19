@@ -1,6 +1,6 @@
 import multer from "multer";
 import path from "path";
-import { uploadDir } from "../constant.ts";
+import { uploadDir } from "../constant.js";
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
